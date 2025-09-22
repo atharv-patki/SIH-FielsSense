@@ -1,0 +1,687 @@
+@import 'src/styles/variables.scss';
+@import 'src/styles/mixins.scss';
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, $primary-green 0%, darken($primary-green, 10%) 100%);
+}
+
+// Background
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.backgroundOverlay {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba($accent-yellow, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba($primary-green, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, rgba($primary-green, 0.95) 0%, rgba(darken($primary-green, 15%), 0.9) 100%);
+}
+
+// Floating Elements
+.floatingElements {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.floatingElement {
+  position: absolute;
+  color: rgba($white, 0.08);
+  animation: float 12s ease-in-out infinite;
+  animation-delay: var(--delay);
+  
+  &:nth-child(1) {
+    top: 15%;
+    left: 10%;
+  }
+  
+  &:nth-child(2) {
+    top: 25%;
+    right: 15%;
+  }
+  
+  &:nth-child(3) {
+    top: 65%;
+    left: 8%;
+  }
+  
+  .icon {
+    width: 28px;
+    height: 28px;
+    opacity: 0.6;
+  }
+}
+
+// Content Container
+.container {
+  @include container;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-16;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: $space-20;
+  padding-bottom: $space-20;
+  
+  @include desktop-up {
+    grid-template-columns: 1fr 500px;
+    gap: $space-20;
+    padding-top: $space-16;
+    padding-bottom: $space-24;
+  }
+  
+  @include large-up {
+    max-width: 1400px;
+    grid-template-columns: 1fr 550px;
+    gap: $space-24;
+  }
+}
+
+.content {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Badge
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  background: rgba($white, 0.12);
+  border: 1px solid rgba($white, 0.2);
+  border-radius: $radius-full;
+  padding: $space-3 $space-5;
+  margin-bottom: $space-8;
+  animation: slideUp 0.8s ease-out 0.2s both;
+  backdrop-filter: blur(10px);
+}
+
+.badgeIcon {
+  width: 16px;
+  height: 16px;
+  color: $accent-yellow;
+}
+
+.badgeText {
+  font-family: $font-body;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: $white;
+  
+  @include tablet-up {
+    font-size: $text-base;
+  }
+}
+
+// Headlines
+.headline {
+  margin-bottom: $space-12;
+  
+  @include desktop-up {
+    margin-bottom: $space-16;
+  }
+}
+
+.title {
+  @include heading-1;
+  color: $white;
+  margin-bottom: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  
+  @include desktop-up {
+    margin-bottom: $space-8;
+  }
+}
+
+.titleMain {
+  display: block;
+  animation: slideUp 0.8s ease-out 0.4s both;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+}
+
+.titleSub {
+  display: block;
+  color: $accent-yellow;
+  animation: slideUp 0.8s ease-out 0.6s both;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.2;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, $accent-yellow, transparent);
+    animation: expandLine 1.2s ease-out 1.2s both;
+  }
+}
+
+.subtitle {
+  @include body-large;
+  color: rgba($white, 0.9);
+  margin-bottom: $space-4;
+  animation: fadeIn 0.8s ease-out 0.8s both;
+  font-size: $text-xl;
+  
+  @include desktop-up {
+    margin-bottom: $space-6;
+  }
+}
+
+.description {
+  @include body-base;
+  color: rgba($white, 0.8);
+  max-width: 520px;
+  animation: fadeIn 0.8s ease-out 1s both;
+  line-height: $leading-relaxed;
+  font-size: $text-lg;
+  
+  @include desktop-up {
+    max-width: 600px;
+    font-size: $text-xl;
+    line-height: $leading-loose;
+  }
+  
+  strong {
+    color: $accent-yellow;
+    font-weight: $font-semibold;
+  }
+}
+
+// Actions
+.actions {
+  display: flex;
+  gap: $space-4;
+  animation: slideUp 0.8s ease-out 1.2s both;
+  
+  @include mobile-only {
+    flex-direction: column;
+  }
+  
+  @include desktop-up {
+    gap: $space-6;
+    margin-bottom: $space-4;
+  }
+}
+
+.primaryCta {
+  @include button-base;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4 $space-8;
+  background: linear-gradient(45deg, $accent-yellow, lighten($accent-yellow, 10%));
+  color: $gray-900;
+  font-size: $text-lg;
+  font-weight: $font-bold;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-lg;
+  position: relative;
+  overflow: hidden;
+  
+  @include desktop-up {
+    padding: $space-5 $space-10;
+    font-size: $text-xl;
+  }
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba($white, 0.3) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-xl;
+    
+    &::before {
+      transform: translateX(100%);
+    }
+  }
+  
+  .ctaIcon {
+    width: 20px;
+    height: 20px;
+    
+    @include desktop-up {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+.secondaryCta {
+  @include button-base;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-4 $space-8;
+  background: rgba($white, 0.1);
+  border: 2px solid rgba($white, 0.25);
+  color: $white;
+  font-size: $text-lg;
+  font-weight: $font-medium;
+  border-radius: $radius-2xl;
+  text-decoration: none;
+  backdrop-filter: blur(15px);
+  transition: all $transition-base;
+  
+  @include desktop-up {
+    padding: $space-5 $space-10;
+    font-size: $text-xl;
+  }
+  
+  &:hover {
+    background: rgba($white, 0.15);
+    border-color: rgba($white, 0.4);
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+  
+  .ctaIcon {
+    width: 20px;
+    height: 20px;
+    transition: transform $transition-base;
+    
+    @include desktop-up {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  
+  &:hover .ctaIcon {
+    transform: translateX(4px);
+  }
+}
+
+// Clean Lottie Visualization Container
+.lottieVisualization {
+  position: relative;
+  display: none;
+  
+  @include desktop-up {
+    display: block;
+    animation: slideInRight 1s ease-out 1.6s both;
+  }
+}
+
+.lottieContainer {
+  position: relative;
+  width: 500px;
+  height: 600px;
+  margin: 0 auto;
+  
+  @include large-up {
+    width: 550px;
+    height: 650px;
+  }
+}
+
+// Perfect Agricultural Color Blending Wrapper
+.lottieWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  border-radius: $radius-3xl;
+  overflow: hidden;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba($white, 0.1),
+    inset 0 1px 0 rgba($white, 0.1);
+  backdrop-filter: blur(5px);
+  
+  // Subtle agricultural tone overlay
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba($primary-green, 0.03) 0%,
+      rgba(#8B4513, 0.02) 30%, // Brown
+      rgba($primary-green, 0.04) 70%,
+      rgba(darken($primary-green, 10%), 0.02) 100%
+    );
+    border-radius: $radius-3xl;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+}
+
+// Revolutionary Agricultural Color Transformation
+.smartAgricultureAnimation {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 0;
+  
+  // Perfect Blue → Green-Brown transformation
+  filter: 
+    // Step 1: Rotate blue (240°) to green (120°) = -120° or +240°
+    hue-rotate(-120deg)
+    // Step 2: Enhance earthly tones
+    contrast(1.15)
+    saturate(0.9) // Reduced saturation for natural look
+    brightness(1.05)
+    // Step 3: Add warmth with sepia
+    sepia(0.15)
+    // Step 4: Subtle drop shadow
+    drop-shadow(0 8px 25px rgba(0, 0, 0, 0.15));
+  
+  // Smooth transitions
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  // Enhanced hover state
+  &:hover {
+    filter: 
+      hue-rotate(-115deg)
+      contrast(1.2)
+      saturate(0.95)
+      brightness(1.08)
+      sepia(0.18)
+      drop-shadow(0 12px 30px rgba(0, 0, 0, 0.2));
+    
+    transform: scale(1.01);
+  }
+  
+  // Responsive fine-tuning for different screens
+  @include mobile-only {
+    filter: 
+      hue-rotate(-125deg)
+      contrast(1.1)
+      saturate(0.85)
+      brightness(1.03)
+      sepia(0.12);
+  }
+  
+  @include tablet-up {
+    filter: 
+      hue-rotate(-118deg)
+      contrast(1.18)
+      saturate(0.92)
+      brightness(1.06)
+      sepia(0.16);
+  }
+}
+
+// Enhanced Loading States
+.lottieLoader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: rgba($primary-green, 0.05);
+  border-radius: $radius-3xl;
+  backdrop-filter: blur(10px);
+  gap: $space-6;
+}
+
+.loadingSpinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba($primary-green, 0.3);
+  border-top: 4px solid $primary-green;
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+  box-shadow: 0 0 20px rgba($primary-green, 0.3);
+}
+
+.loadingText {
+  font-family: $font-body;
+  font-size: $text-lg;
+  color: rgba($white, 0.9);
+  font-weight: $font-medium;
+  text-align: center;
+}
+
+.lottieError {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: rgba($primary-green, 0.05);
+  border-radius: $radius-3xl;
+  backdrop-filter: blur(10px);
+  gap: $space-3;
+  
+  span {
+    font-family: $font-display;
+    font-size: $text-2xl;
+    color: rgba($white, 0.9);
+    font-weight: $font-bold;
+    text-align: center;
+  }
+}
+
+.errorSubtext {
+  font-family: $font-body;
+  font-size: $text-base !important;
+  color: rgba($white, 0.7) !important;
+  font-weight: $font-medium !important;
+}
+
+// Perfect Scroll Indicator
+.scrollIndicator {
+  position: absolute;
+  bottom: $space-8;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  color: rgba($white, 0.7);
+  animation: subtleBounce 3s ease-in-out infinite 4s;
+  cursor: pointer;
+  transition: all $transition-base;
+  z-index: 10;
+  
+  &:hover {
+    color: rgba($white, 0.95);
+    transform: translateX(-50%) translateY(-3px);
+    
+    .scrollArrow {
+      background: rgba($white, 0.1);
+      border-color: rgba($white, 0.3);
+    }
+    
+    .scrollIcon {
+      opacity: 1;
+      transform: translateY(2px);
+    }
+  }
+  
+  &:active {
+    transform: translateX(-50%) translateY(-1px);
+  }
+}
+
+.scrollText {
+  font-family: $font-body;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  opacity: 0.9;
+  text-align: center;
+}
+
+.scrollArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba($white, 0.2);
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  background: rgba($white, 0.05);
+  transition: all $transition-base;
+}
+
+.scrollIcon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.8;
+  transition: all $transition-base;
+  animation: chevronFloat 2s ease-in-out infinite 1s;
+}
+
+// Animations
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0) rotate(0deg); 
+    opacity: 0.3;
+  }
+  50% { 
+    transform: translateY(-20px) rotate(5deg); 
+    opacity: 0.6;
+  }
+}
+
+@keyframes expandLine {
+  from { width: 0; }
+  to { width: 60%; }
+}
+
+@keyframes slideInRight {
+  from { 
+    opacity: 0;
+    transform: translateX(40px); 
+  }
+  to { 
+    opacity: 1;
+    transform: translateX(0); 
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes subtleBounce {
+  0%, 20%, 50%, 80%, 100% { 
+    transform: translateX(-50%) translateY(0); 
+  }
+  40% { 
+    transform: translateX(-50%) translateY(-5px); 
+  }
+  60% { 
+    transform: translateX(-50%) translateY(-2px); 
+  }
+}
+
+@keyframes chevronFloat {
+  0%, 100% { 
+    transform: translateY(0); 
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translateY(2px); 
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// Responsive Adjustments
+@include mobile-only {
+  .hero {
+    min-height: 100vh;
+    padding-top: 80px;
+  }
+  
+  .container {
+    padding-bottom: $space-16;
+  }
+  
+  .titleMain {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+  
+  .titleSub {
+    font-size: clamp(1.75rem, 7vw, 2rem);
+  }
+  
+  .actions {
+    width: 100%;
+    
+    .primaryCta,
+    .secondaryCta {
+      flex: 1;
+      justify-content: center;
+      min-height: 56px;
+    }
+  }
+  
+  .scrollIndicator {
+    bottom: $space-6;
+    
+    .scrollText {
+      font-size: $text-xs;
+    }
+    
+    .scrollArrow {
+      width: 32px;
+      height: 32px;
+    }
+    
+    .scrollIcon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+@include tablet-up {
+  .container {
+    padding-top: $space-24;
+  }
+}
